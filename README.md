@@ -99,6 +99,10 @@
 
 <img alt="GitHub streak" src="https://streak-stats.demolab.com?user=ali9090-ship-it&hide_border=true&background=0b0713&ring=a855f7&fire=c4b5fd&currStreakLabel=c4b5fd&sideLabels=e5e7eb&currStreakNum=ffffff&sideNums=ffffff&dates=9ca3af" />
 
+<br/><br/>
+
+<img alt="My contribution graph: an animated snake eating my GitHub contributions" src="https://raw.githubusercontent.com/ali9090-ship-it/ali9090-ship-it/output/github-snake-dark.svg" width="100%" />
+
 <br/>
 
 <a href="https://github.com/ali9090-ship-it?tab=followers"><img alt="GitHub followers" src="https://img.shields.io/github/followers/ali9090-ship-it?style=for-the-badge&logo=github&label=FOLLOWERS&labelColor=1a1a1a&color=7c3aed&logoColor=white" /></a>
