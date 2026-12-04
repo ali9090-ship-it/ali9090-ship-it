@@ -25,7 +25,7 @@
 <br/><br/>
 
 <img alt="My contribution graph: an animated snake eating my GitHub contributions" src="https://raw.githubusercontent.com/ali9090-ship-it/ali9090-ship-it/output/github-snake-dark.svg" width="100%" /> <br/>
-
+<img alt="Contribution graph" src="https://ghchart.rshah.org/a78bfa/ali9090-ship-it" width="100%" />
 <a href="https://github.com/ali9090-ship-it?tab=followers"><img alt="GitHub followers" src="https://img.shields.io/github/followers/ali9090-ship-it?style=for-the-badge&logo=github&label=FOLLOWERS&labelColor=1a1a1a&color=7c3aed&logoColor=white" /></a>
 
 </div> <br/> <img src="h-connect.svg" width="100%" alt="12 Connect" />
