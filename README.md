@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="banner.svg" width="100%" alt="Mohd Ali: Data Analytics, Data Science and AI/ML. Open to internships. Main tools: Excel, Power BI, Python, Tableau, PostgreSQL, Microsoft Fabric." />
+<img src="banner.svg" width="100%" alt="Mohd Ali: Data Analyst, Business Intelligence and AI/ML Engineer. Open to internships. Main tools: Excel, Power BI, Python, Tableau, PostgreSQL, Microsoft Fabric." />
 
 <br/>
 
@@ -96,4 +96,4 @@
 
 <br/>
 
-<img src="footer.svg" width="100%" alt="Thank you for visiting! Come back soon. I'm always building something new with data." />
+<img src="footer.svg" width="100%" alt="Thank you for visiting!" />

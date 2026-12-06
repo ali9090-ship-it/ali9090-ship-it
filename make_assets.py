@@ -1,7 +1,7 @@
 """Generates the SVG artwork for Mohd Ali's GitHub profile README.
 Run:  python make_assets.py   -> writes the .svg files next to this script.
 Edit the DATA blocks (skills, projects, certificates ...) and re-run."""
-import os, html, textwrap
+import os, html, textwrap, math
 
 PREVIEW = os.environ.get("PREVIEW") == "1"      # static mode for local previews only
 OUT = os.path.dirname(os.path.abspath(__file__))
@@ -44,46 +44,98 @@ def chip(x, y, t, h=38, size=16, filled=False, fam=None):
 
 # ───────────────────────── BANNER ─────────────────────────
 def banner():
-    W, H = 1200, 420
-    bars = [70, 110, 85, 135, 105, 150, 125]
-    bx0, base = 800, 306
-    bar_svg = ""
-    for i, h in enumerate(bars):
-        x = bx0 + i * 44
-        alt = [h * .55, h * 1.12, h * .8]
-        vh = ";".join(f"{v:.0f}" for v in [h] + alt + [h]); vy = ";".join(f"{base - v:.0f}" for v in [h] + alt + [h])
-        a = anim(f'<animate attributeName="height" values="{vh}" dur="{4+i*0.35:.2f}s" repeatCount="indefinite"/><animate attributeName="y" values="{vy}" dur="{4+i*0.35:.2f}s" repeatCount="indefinite"/>')
-        bar_svg += f'<rect x="{x}" y="{base-h}" width="30" height="{h}" rx="6" fill="url(#brand)" opacity="{0.55+0.06*i:.2f}">{a}</rect>'
-    pts = " ".join(f"{bx0+15+i*44},{base-h-20-(i%3)*5}" for i, h in enumerate(bars))
+    W, H = 1200, 492
+    # ── rotating role line (fades through 3 roles)
+    roles = ["Data Analyst", "Business Intelligence", "AI / ML Engineer"]
+    role_svg = ""
+    for i, r in enumerate(roles):
+        if PREVIEW:
+            role_svg += f'<text x="60" y="262" font-family="{SANS}" font-size="34" font-weight="800" fill="url(#role)" opacity="{1 if i==0 else 0}">{esc(r)}</text>'
+        else:
+            role_svg += (f'<text x="60" y="262" font-family="{SANS}" font-size="34" font-weight="800" fill="url(#role)" opacity="0">{esc(r)}'
+                         f'<animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.06;0.30;0.36;1" dur="9s" begin="{i*3}s" repeatCount="indefinite"/></text>')
+    # ── chips
     chips = ""
-    for ry, row in [(252, ["EXCEL", "POWER BI", "PYTHON", "TABLEAU"]), (298, ["POSTGRESQL", "MICROSOFT FABRIC"])]:
+    for ry, row in [(334, ["EXCEL", "POWER BI", "PYTHON", "TABLEAU"]), (378, ["POSTGRESQL", "MICROSOFT FABRIC"])]:
         x = 60
         for t in row:
-            c, w = chip(x, ry, t, size=16); chips += c; x += w + 12
+            c, w = chip(x, ry, t, size=15, h=36); chips += c; x += w + 12
+    # ── twinkling stars
+    stars = ""
+    for k, (x, y, sc) in enumerate([(640, 56, .9), (700, 460, .7), (1160, 70, 1.0), (1170, 300, .7), (560, 440, .6), (300, 36, .7), (900, 36, .6)]):
+        tw = anim(f'<animate attributeName="opacity" values=".15;1;.15" begin="{k*0.5}s" dur="3s" repeatCount="indefinite"/>')
+        stars += f'<path d="M0,-9 L2.4,-2.4 L9,0 L2.4,2.4 L0,9 L-2.4,2.4 L-9,0 L-2.4,-2.4Z" fill="{P3}" transform="translate({x},{y}) scale({sc})" opacity="{.7 if PREVIEW else .15}">{tw}</path>'
+    # ── dashboard panel (decorative; no fake numbers)
+    px, py, pw, ph = 730, 76, 410, 340
+    bars = [58, 96, 74, 120, 92, 138]
+    base = py + 300
+    bar_svg = ""
+    for i, h in enumerate(bars):
+        x = px + 28 + i * 30
+        alt = [h*.5, h*1.12, h*.8]
+        vh = ";".join(f"{v:.0f}" for v in [h] + alt + [h]); vy = ";".join(f"{base - v:.0f}" for v in [h] + alt + [h])
+        a_ = anim(f'<animate attributeName="height" values="{vh}" dur="{4+i*0.4:.1f}s" repeatCount="indefinite"/><animate attributeName="y" values="{vy}" dur="{4+i*0.4:.1f}s" repeatCount="indefinite"/>')
+        bar_svg += f'<rect x="{x}" y="{base-h}" width="20" height="{h}" rx="5" fill="url(#brand)" opacity="{.5+.08*i:.2f}">{a_}</rect>'
+    pts = " ".join(f"{px+38+i*30},{base-h-18-(i%2)*8}" for i, h in enumerate(bars))
+    kpis = ""
+    for k in range(3):
+        kx = px + 24 + k * 122
+        shimmer = anim(f'<animate attributeName="opacity" values=".55;1;.55" begin="{k*0.6}s" dur="3s" repeatCount="indefinite"/>')
+        kpis += (f'<rect x="{kx}" y="{py+58}" width="112" height="56" rx="12" fill="{P1}" fill-opacity=".14" stroke="{P2}" stroke-opacity=".3"/>'
+                 f'<rect x="{kx+12}" y="{py+70}" width="44" height="6" rx="3" fill="{P2}" opacity=".55"/>'
+                 f'<rect x="{kx+12}" y="{py+88}" width="72" height="14" rx="5" fill="url(#brand)">{shimmer}</rect>')
+    # donut (3 arcs)
+    cx, cy, r = px + 322, py + 224, 42
+    circ = 2 * math.pi * r
+    segs = [(.46, P1), (.31, PINK), (.23, P3)]
+    donut, off = "", 0
+    for frac, col in segs:
+        donut += f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{col}" stroke-width="14" stroke-dasharray="{circ*frac-4:.1f} {circ:.1f}" stroke-dashoffset="{-off*circ:.1f}" transform="rotate(-90 {cx} {cy})"/>'
+        off += frac
+    spin = anim(f'<animateTransform attributeName="transform" type="rotate" from="0 {cx} {cy}" to="360 {cx} {cy}" dur="24s" repeatCount="indefinite"/>')
+    spark = f'{px+262},{py+318} {px+286},{py+300} {px+308},{py+310} {px+332},{py+286} {px+356},{py+296} {px+380},{py+274}'
+    float1 = anim('<animateTransform attributeName="transform" type="translate" values="0 0;0 -8;0 0" dur="4s" repeatCount="indefinite"/>')
+    float2 = anim('<animateTransform attributeName="transform" type="translate" values="0 0;0 8;0 0" dur="5s" repeatCount="indefinite"/>')
+    c1, w1 = chip(0, 0, "SQL", size=16, h=36, filled=True)
+    c2, w2 = chip(0, 0, "POWER BI", size=16, h=36, filled=True)
     body = f'''<defs>{DEFS}
+<linearGradient id="role" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{P2}"/><stop offset="1" stop-color="#f0abfc"/></linearGradient>
 <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity=".045"/></pattern>
-<clipPath id="r"><rect width="{W}" height="{H}" rx="28"/></clipPath></defs>
+<linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{P1}" stop-opacity="0"/><stop offset=".5" stop-color="#ffffff" stop-opacity=".9"/><stop offset="1" stop-color="{PINK}" stop-opacity="0"/></linearGradient>
+<clipPath id="r"><rect width="{W}" height="{H}" rx="30"/></clipPath></defs>
 <g clip-path="url(#r)">
 <rect width="{W}" height="{H}" fill="url(#bg)"/>
-<circle cx="180" cy="350" r="190" fill="{P1}" opacity=".35" filter="url(#blur60)">{anim('<animate attributeName="cx" values="180;320;180" dur="14s" repeatCount="indefinite"/>')}</circle>
-<circle cx="1050" cy="350" r="170" fill="{PINK}" opacity=".22" filter="url(#blur60)">{anim('<animate attributeName="cy" values="350;260;350" dur="11s" repeatCount="indefinite"/>')}</circle>
+<circle cx="170" cy="430" r="200" fill="{P1}" opacity=".38" filter="url(#blur60)">{anim('<animate attributeName="cx" values="170;330;170" dur="14s" repeatCount="indefinite"/>')}</circle>
+<circle cx="1040" cy="410" r="190" fill="{PINK}" opacity=".26" filter="url(#blur60)">{anim('<animate attributeName="cy" values="380;250;380" dur="11s" repeatCount="indefinite"/>')}</circle>
+<circle cx="640" cy="60" r="150" fill="{P2}" opacity=".12" filter="url(#blur60)"/>
 <rect width="{W}" height="{H}" fill="url(#grid)"/>
-<text x="60" y="88" font-family="{MONO}" font-size="21" fill="{P2}">&gt; hello, world<tspan>_{anim('<animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/>')}</tspan></text>
-<text x="56" y="182" font-family="{SANS}" font-size="84" font-weight="900" letter-spacing="3" fill="url(#name)">MOHD ALI</text>
-<text x="60" y="228" font-family="{SANS}" font-size="25" fill="#e9defc">Turning raw data into insights, dashboards and models.</text>
+{stars}
+<rect x="0" y="0" width="{W}" height="3" fill="url(#sweep)" opacity=".9">{anim(f'<animate attributeName="x" values="-{W};{W}" dur="6s" repeatCount="indefinite"/>')}</rect>
+<text x="60" y="84" font-family="{MONO}" font-size="20" fill="{P2}">&gt; hello, world<tspan>_{anim('<animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/>')}</tspan></text>
+<text x="56" y="184" font-family="{SANS}" font-size="96" font-weight="900" letter-spacing="3" fill="{P1}" opacity=".55" filter="url(#blur60)">MOHD ALI</text>
+<text x="56" y="184" font-family="{SANS}" font-size="96" font-weight="900" letter-spacing="3" fill="url(#name)">MOHD ALI</text>
+<rect x="60" y="204" width="88" height="5" rx="2.5" fill="url(#brand)"/>
+{role_svg}
+<text x="60" y="304" font-family="{SANS}" font-size="21" fill="#d9cdf2">Turning raw data into insights, dashboards and models.</text>
 {chips}
-<rect x="60" y="352" width="300" height="42" rx="21" fill="#052e16" fill-opacity=".55" stroke="#22c55e" stroke-opacity=".6"/>
-<circle cx="86" cy="373" r="7" fill="#22c55e" filter="url(#glow)">{anim('<animate attributeName="opacity" values="1;.25;1" dur="1.6s" repeatCount="indefinite"/>')}</circle>
-<text x="106" y="379" font-family="{MONO}" font-size="17" font-weight="700" fill="#bbf7d0">OPEN TO INTERNSHIPS</text>
-<rect x="760" y="70" width="380" height="290" rx="20" fill="{PANEL}" fill-opacity=".85" stroke="{P2}" stroke-opacity=".4"/>
-<circle cx="786" cy="96" r="6" fill="#f472b6"/><circle cx="806" cy="96" r="6" fill="#fbbf24"/><circle cx="826" cy="96" r="6" fill="#4ade80"/>
-<text x="852" y="102" font-family="{MONO}" font-size="16" fill="#9ca3af">insights.dashboard</text>
-<line x1="780" y1="{base+8}" x2="1120" y2="{base+8}" stroke="#ffffff" stroke-opacity=".12"/>
+<rect x="60" y="430" width="296" height="38" rx="19" fill="#052e16" fill-opacity=".55" stroke="#22c55e" stroke-opacity=".6"/>
+<circle cx="84" cy="449" r="7" fill="#22c55e" filter="url(#glow)">{anim('<animate attributeName="opacity" values="1;.25;1" dur="1.6s" repeatCount="indefinite"/>')}</circle>
+<text x="104" y="455" font-family="{MONO}" font-size="16" font-weight="700" fill="#bbf7d0">OPEN TO INTERNSHIPS</text>
+<rect x="{px}" y="{py}" width="{pw}" height="{ph}" rx="22" fill="{PANEL}" fill-opacity=".88" stroke="url(#brand)" stroke-opacity=".7" stroke-width="2"/>
+<circle cx="{px+26}" cy="{py+28}" r="6" fill="#f472b6"/><circle cx="{px+46}" cy="{py+28}" r="6" fill="#fbbf24"/><circle cx="{px+66}" cy="{py+28}" r="6" fill="#4ade80"/>
+<text x="{px+92}" y="{py+34}" font-family="{MONO}" font-size="15" fill="#9ca3af">insights.dashboard</text>
+{kpis}
+<line x1="{px+20}" y1="{base+8}" x2="{px+210}" y2="{base+8}" stroke="#ffffff" stroke-opacity=".14"/>
 {bar_svg}
-<polyline points="{pts}" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="700" filter="url(#glow)" opacity=".9">{anim('<animate attributeName="stroke-dashoffset" values="700;0" dur="3.5s" repeatCount="indefinite"/>')}</polyline>
-<rect x="1" y="1" width="{W-2}" height="{H-2}" rx="27" fill="none" stroke="url(#brand)" stroke-opacity=".55" stroke-width="2"/>
+<polyline points="{pts}" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="500" filter="url(#glow)" opacity=".9">{anim('<animate attributeName="stroke-dashoffset" values="500;0" dur="3.5s" repeatCount="indefinite"/>')}</polyline>
+<g>{donut}{spin}</g>
+<circle cx="{cx}" cy="{cy}" r="22" fill="{PANEL}"/>
+<polyline points="{spark}" fill="none" stroke="{P3}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="260" opacity=".95">{anim('<animate attributeName="stroke-dashoffset" values="260;0" dur="3s" repeatCount="indefinite"/>')}</polyline>
+<g transform="translate({px-34},{py+150})"><g>{float1}{c1}</g></g>
+<g transform="translate({px+pw-86},{py+ph-16})"><g>{float2}{c2}</g></g>
+<rect x="1.5" y="1.5" width="{W-3}" height="{H-3}" rx="29" fill="none" stroke="url(#brand)" stroke-opacity=".6" stroke-width="2.5"/>
 </g>'''
-    save("banner.svg", svg_wrap(W, H, body, "Mohd Ali: Data Analytics, Data Science and AI/ML. Open to internships."))
+    save("banner.svg", svg_wrap(W, H, body, "Mohd Ali: Data Analytics, Business Intelligence and AI/ML. Open to internships. Main tools: Excel, Power BI, Python, Tableau, PostgreSQL, Microsoft Fabric."))
 
 # ───────────────────────── SECTION HEADERS ─────────────────────────
 def header(fname, num, title, sub=""):
@@ -347,16 +399,6 @@ def cta():
 <text x="{W/2}" y="172" text-anchor="middle" font-family="{SANS}" font-size="22" fill="#e9defc">entry-level roles, and open-source collaboration.</text>'''
     save("cta.svg", svg_wrap(W, H, body, "Open to internships and collaboration. Let's connect."))
 
-def footer():
-    W, H = 1200, 120
-    d1 = "M0,60 C200,20 400,100 600,60 C800,20 1000,100 1200,60 V120 H0Z"; d1b = "M0,60 C200,100 400,20 600,60 C800,100 1000,20 1200,60 V120 H0Z"
-    d2 = "M0,75 C250,40 450,110 700,75 C900,45 1050,100 1200,75 V120 H0Z"; d2b = "M0,75 C250,110 450,40 700,75 C900,105 1050,50 1200,75 V120 H0Z"
-    body = f'''<defs>{DEFS}</defs>
-<path d="{d1}" fill="{P1}" fill-opacity=".45">{anim(f'<animate attributeName="d" dur="8s" repeatCount="indefinite" values="{d1};{d1b};{d1}"/>')}</path>
-<path d="{d2}" fill="{PINK}" fill-opacity=".3">{anim(f'<animate attributeName="d" dur="11s" repeatCount="indefinite" values="{d2};{d2b};{d2}"/>')}</path>
-<text x="{W/2}" y="96" text-anchor="middle" font-family="{MONO}" font-size="18" fill="#e9defc">Thanks for stopping by.</text>'''
-    save("footer.svg", svg_wrap(W, H, body, "Footer wave"))
-
 # ───────────────────────── CONTACT TILES (links from resume) ─────────────────────────
 CONTACTS = [
     ("c-github.svg", "GITHUB", "ali9090-ship-it", "github"),
@@ -391,33 +433,31 @@ def contacts():
 <text x="26" y="136" font-family="{SANS}" font-size="17" font-weight="700" fill="#fff">{esc(value)}</text>"""
         save(fname, svg_wrap(W, H, body, f"{label.title()}: {value}"))
 
-# ───────────────────────── THANK-YOU FOOTER ─────────────────────────
 def footer():
-    W, H = 1200, 300
-    stars = [(90, 60, 1.0, 0.0), (230, 130, .7, .8), (360, 52, .8, 1.6), (520, 168, .6, .4), (700, 46, .9, 1.2),
-             (860, 150, .7, 2.0), (1000, 64, 1.0, .6), (1110, 140, .8, 1.4), (150, 190, .6, 2.2), (1070, 196, .6, 1.0)]
+    W, H = 1200, 220
+    stars = [(90, 50, 1.0, 0.0), (230, 120, .7, .8), (360, 44, .8, 1.6), (520, 140, .6, .4), (700, 38, .9, 1.2),
+             (860, 128, .7, 2.0), (1000, 54, 1.0, .6), (1110, 118, .8, 1.4), (150, 160, .6, 2.2), (1070, 166, .6, 1.0)]
     st = ""
     for x, y, sc, d in stars:
         tw = anim(f'<animate attributeName="opacity" values=".15;1;.15" begin="{d}s" dur="3s" repeatCount="indefinite"/>')
         st += f'<path d="M0,-10 L2.6,-2.6 L10,0 L2.6,2.6 L0,10 L-2.6,2.6 L-10,0 L-2.6,-2.6Z" fill="{P3}" transform="translate({x},{y}) scale({sc*1.1})" opacity="{0.8 if PREVIEW else 0.15}">{tw}</path>'
-    w1 = "M0,236 C200,206 400,266 600,236 C800,206 1000,266 1200,236 V300 H0Z"
-    w1b = "M0,236 C200,266 400,206 600,236 C800,266 1000,206 1200,236 V300 H0Z"
-    w2 = "M0,256 C250,226 450,286 700,256 C900,230 1050,282 1200,256 V300 H0Z"
-    w2b = "M0,256 C250,286 450,226 700,256 C900,282 1050,230 1200,256 V300 H0Z"
-    beat = anim(f'<animateTransform attributeName="transform" type="scale" values="1;1.25;1" dur="1.4s" repeatCount="indefinite" additive="sum"/>')
+    w1 = "M0,166 C200,136 400,196 600,166 C800,136 1000,196 1200,166 V220 H0Z"
+    w1b = "M0,166 C200,196 400,136 600,166 C800,196 1000,136 1200,166 V220 H0Z"
+    w2 = "M0,186 C250,156 450,216 700,186 C900,160 1050,212 1200,186 V220 H0Z"
+    w2b = "M0,186 C250,216 450,156 700,186 C900,212 1050,160 1200,186 V220 H0Z"
     body = f"""<defs>{DEFS}<clipPath id="c"><rect width="{W}" height="{H}" rx="26"/></clipPath></defs>
 <g clip-path="url(#c)">
 <rect width="{W}" height="{H}" fill="url(#bg)"/>
-<circle cx="200" cy="120" r="200" fill="{P1}" opacity=".32" filter="url(#blur60)"/>
-<circle cx="1020" cy="110" r="190" fill="{PINK}" opacity=".22" filter="url(#blur60)"/>
+<circle cx="200" cy="90" r="190" fill="{P1}" opacity=".32" filter="url(#blur60)"/>
+<circle cx="1020" cy="90" r="180" fill="{PINK}" opacity=".22" filter="url(#blur60)"/>
 {st}
-<text x="{W/2}" y="122" text-anchor="middle" font-family="{SANS}" font-size="60" font-weight="900" fill="url(#name)">Thank you for visiting!</text>
-<text x="{W/2}" y="174" text-anchor="middle" font-family="{SANS}" font-size="25" fill="#e9defc">Come back soon. I'm always building something new with data.</text>
+<text x="{W/2}" y="116" text-anchor="middle" font-family="{SANS}" font-size="64" font-weight="900" fill="url(#name)">Thank you for visiting!</text>
 <path d="{w1}" fill="{P1}" fill-opacity=".5">{anim(f'<animate attributeName="d" dur="7s" repeatCount="indefinite" values="{w1};{w1b};{w1}"/>')}</path>
 <path d="{w2}" fill="{PINK}" fill-opacity=".32">{anim(f'<animate attributeName="d" dur="10s" repeatCount="indefinite" values="{w2};{w2b};{w2}"/>')}</path>
 </g>
 <rect x="1.5" y="1.5" width="{W-3}" height="{H-3}" rx="25" fill="none" stroke="url(#brand)" stroke-width="2.5"/>"""
-    save("footer.svg", svg_wrap(W, H, body, "Thank you for visiting! Come back soon."))
+    save("footer.svg", svg_wrap(W, H, body, "Thank you for visiting!"))
+
 
 if __name__ == "__main__":
     banner(); glance(); terminal(); skills(); projects(); education(); experience(); certs(); cta(); contacts(); footer()
