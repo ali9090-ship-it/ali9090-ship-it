@@ -57,13 +57,21 @@
 
 <img src="h-education.svg" width="100%" alt="05 Education" />
 
-<img src="edu.svg" width="100%" alt="Education: B.E. Computer Science Engineering (AI and ML), 2024 to 2028, M.H. Saboo Siddik College of Engineering, Mumbai. HSC, 2022 to 2024, Rais High School and Jr. College. SSC, 2021 to 2022, Rasi High School." />
+<img src="edu.svg" width="100%" alt="Education: B.E. Computer Science Engineering (AI and ML), 2024 to 2028, CGPA 8.5, M.H. Saboo Siddik College of Engineering, Mumbai. HSC, 2022 to 2024, 75.17 percent, Rais High School and Jr. College. SSC, 2021 to 2022, 83.80 percent, Rasi High School." />
 
 <br/>
 
 <img src="h-certs.svg" width="100%" alt="06 Certifications" />
 
-<img src="certs.svg" width="100%" alt="Certifications: Certificate Program in AI and ML (Skill India and NSDC, Grade A); Data Analytics Job Simulation (Deloitte Australia via Forage); Basics of Data Analytics (Physics Wallah and Microsoft); AI and ML Training (Internshala Trainings)." />
+<a href="https://admin.skillindiadigital.gov.in/documentverificationbyQR?content=P0NhbmRpZGF0ZSBOYW1lID0gTU9IRCBBTEkgQU5TQVJJJiZDYW5kaWRhdGUgSWQgPSBDQU5fNDEwMjU4OTQmJlRQIElkID0gVFAxNjc2MjEmJlRDIE5hbWUgPSBPTkxJTkUgVFJBSU5JTkcgQ0VOVEVSJiZCYXRjaElkID0gMzg5NzU0MiYmRG9jdW1lbnQgSUQgPSBaWk5NRTBFWlIzWFg3SzhRJiZUQyBBZGRyZXNzID0gQi02MTAmJlVOSVRFQ0ggQlVTSU5FU1MgWk9ORSYmU09VVEggQ0lUWSBJSSYmU0VDLTUwLTEyMjAxOC4mJkRvY3VtZW50ID0gY2VydGlmaWNhdGUmJklzc3VhbmNlIERhdGUgPSAxMC8wOC8yMDI2"><img src="cert-1.svg" width="100%" alt="Certificate Program in Artificial Intelligence and Machine Learning, Skill India and NSDC via Internshala Trainings, Grade A, 10 August 2026. Click to verify." /></a>
+
+<img src="cert-2.svg" width="100%" alt="Data Analytics Job Simulation, Deloitte Australia via Forage, 7 July 2026." />
+
+<a href="https://www.thiranex.in/?verifyId=THX-JUN0826-1264"><img src="cert-3.svg" width="100%" alt="Data Analytics Internship, Thiranex, 8 June to 7 July 2026, ID THX-JUN0826-1264. Click to verify." /></a>
+
+<a href="https://pwskills.com/learn/certificate/1f2be3dd-7d24-4b3c-a816-2a2536fca8c8"><img src="cert-4.svg" width="100%" alt="Basics of Data Analytics, Physics Wallah and Microsoft, 13 June 2026. Click to verify." /></a>
+
+<img src="cert-5.svg" width="100%" alt="Data Analytics Course, Tutedude, 26 June 2026, ID TD-ANSA-DA-1711." />
 
 <br/>
 

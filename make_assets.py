@@ -108,6 +108,7 @@ def terminal():
         [("class ", K), ("MohdAli", "#fde68a"), (":", PN)],
         [("    role       = ", N), ('"3rd-year B.E. CSE (AI & ML) student"', S)],
         [("    college    = ", N), ('"M.H. Saboo Siddik College of Engineering"', S)],
+        [("    cgpa       = ", N), ("8.5", "#fde68a")],
         [("    location   = ", N), ('"Mumbai, India"', S)],
         [("    experience = ", N), ('"Data Analyst Intern @ Thiranex"', S)],
         [("    focus      = [", N), ('"Data Analytics"', S), (", ", PN), ('"Business Intelligence"', S), (", ", PN), ('"AI/ML"', S), ("]", N)],
@@ -271,20 +272,22 @@ def projects():
 # ───────────────────────── EDUCATION (from resume) ─────────────────────────
 def education():
     W = 1200
-    items = [("2024 – 2028", "B.E. Computer Science Engineering (AI & ML)", "M.H. Saboo Siddik College of Engineering · Mumbai, India", True),
-             ("2022 – 2024", "Higher Secondary Certificate (HSC), Class XII", "Rais High School and Jr. College · Maharashtra, India", False),
-             ("2021 – 2022", "Secondary School Certificate (SSC), Class X", "Rasi High School · Maharashtra, India", False)]
+    items = [("2024 – 2028", "B.E. Computer Science Engineering (AI & ML)", "M.H. Saboo Siddik College of Engineering · Mumbai, India", True, "8.5", "CGPA"),
+             ("2022 – 2024", "Higher Secondary Certificate (HSC), Class XII", "Rais High School and Jr. College · Maharashtra, India", False, "75.17%", "PERCENTAGE"),
+             ("2021 – 2022", "Secondary School Certificate (SSC), Class X", "Rasi High School · Maharashtra, India", False, "83.80%", "PERCENTAGE")]
     out, step, top = "", 112, 36
     out += f'<line x1="64" y1="{top+22}" x2="64" y2="{top+22+step*2}" stroke="{P2}" stroke-opacity=".5" stroke-width="3" stroke-dasharray="6 6"/>'
-    for i, (yr, t, s, cur) in enumerate(items):
+    for i, (yr, t, sub, cur, val, lab) in enumerate(items):
         y = top + i * step
         ring = anim(f'<circle cx="64" cy="{y+22}" r="14" fill="none" stroke="{PINK}" stroke-width="2"><animate attributeName="r" values="14;26;14" dur="2.6s" repeatCount="indefinite"/><animate attributeName="opacity" values=".8;0;.8" dur="2.6s" repeatCount="indefinite"/></circle>') if cur else ""
         out += (ring + f'<circle cx="64" cy="{y+22}" r="14" fill="{BG}" stroke="url(#brand)" stroke-width="4"/>'
                 f'<text x="112" y="{y+14}" font-family="{MONO}" font-size="19" font-weight="700" letter-spacing="1.5" fill="{P2}">{yr}</text>'
                 f'<text x="112" y="{y+50}" font-family="{SANS}" font-size="28" font-weight="800" fill="#fff">{esc(t)}</text>'
-                f'<text x="112" y="{y+82}" font-family="{SANS}" font-size="21" fill="#c9bfe3">{esc(s)}</text>')
+                f'<text x="112" y="{y+82}" font-family="{SANS}" font-size="21" fill="#c9bfe3">{esc(sub)}</text>'
+                f'<text x="{W-40}" y="{y+46}" text-anchor="end" font-family="{SANS}" font-size="44" font-weight="900" fill="url(#name)">{val}</text>'
+                f'<text x="{W-40}" y="{y+72}" text-anchor="end" font-family="{MONO}" font-size="15" font-weight="700" letter-spacing="2" fill="{P2}">{lab}</text>')
     H = top + step * 2 + 112
-    save("edu.svg", card(W, H, out, "Education: B.E. Computer Science Engineering (AI and ML) 2024 to 2028 at M.H. Saboo Siddik College of Engineering; HSC at Rais High School and Jr. College 2022 to 2024; SSC at Rasi High School 2021 to 2022"))
+    save("edu.svg", card(W, H, out, "Education: B.E. Computer Science Engineering (AI and ML) 2024 to 2028, CGPA 8.5, M.H. Saboo Siddik College of Engineering; HSC 2022 to 2024, 75.17 percent, Rais High School and Jr. College; SSC 2021 to 2022, 83.80 percent, Rasi High School"))
 
 # ───────────────────────── EXPERIENCE (from resume) ─────────────────────────
 def experience():
@@ -306,25 +309,23 @@ def experience():
     save("exp.svg", card(W, H, inner, "Experience: Data Analyst Intern at Thiranex, remote, June 2026 to July 2026. " + " ".join(bullets)))
 
 # ───────────────────────── CERTIFICATIONS (from resume) ─────────────────────────
-CERTS = [("Certificate Program in Artificial Intelligence & Machine Learning", "Skill India and NSDC · Grade A"),
-         ("Data Analytics Job Simulation", "Deloitte Australia via Forage"),
-         ("Basics of Data Analytics", "Physics Wallah and Microsoft"),
-         ("Artificial Intelligence & Machine Learning Training", "Internshala Trainings")]
+CERTS = [  # (file, title, issuer, date, id, verify-link or None)
+    ("cert-1.svg", "Certificate Program in Artificial Intelligence & Machine Learning", "Skill India and NSDC via Internshala Trainings · Grade A", "10 AUG 2026", "zznme0ezr3xx7k8q", True),
+    ("cert-2.svg", "Data Analytics Job Simulation", "Deloitte Australia via Forage", "7 JUL 2026", "", False),
+    ("cert-3.svg", "Data Analytics Internship", "Thiranex · 08 Jun – 07 Jul 2026", "JUL 2026", "THX-JUN0826-1264", True),
+    ("cert-4.svg", "Basics of Data Analytics", "Physics Wallah and Microsoft", "13 JUN 2026", "", True),
+    ("cert-5.svg", "Data Analytics Course", "Tutedude", "26 JUN 2026", "TD-ANSA-DA-1711", False),
+]
 def certs():
-    W, cw, ch, gap, top = 1200, 574, 120, 16, 24
-    out = ""
-    for i, (t, iss) in enumerate(CERTS):
-        x, y = (i % 2) * (cw + 48), top + (i // 2) * (ch + gap)
-        out += (f'<rect x="{x+1}" y="{y}" width="{cw}" height="{ch}" rx="20" fill="url(#bg)" stroke="url(#brand)" stroke-width="2.5"/>'
-                f'<circle cx="{x+52}" cy="{y+ch/2}" r="22" fill="url(#brand)"/>'
-                f'<path d="M{x+42} {y+ch/2} l8 9 l15 -17" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>')
-        tl = textwrap.wrap(t, 36)
-        base = y + (46 if len(tl) == 1 else 38)
-        for j, l in enumerate(tl):
-            out += f'<text x="{x+92}" y="{base+j*27}" font-family="{SANS}" font-size="22" font-weight="800" fill="#fff">{esc(l)}</text>'
-        out += f'<text x="{x+92}" y="{base+len(tl)*27+4}" font-family="{SANS}" font-size="19" fill="{P3}">{esc(iss)}</text>'
-    H = top + 2 * (ch + gap) + 8
-    save("certs.svg", svg_wrap(W, H, f"<defs>{DEFS}</defs>{out}", "Certifications: " + "; ".join(f"{a}, {b}" for a, b in CERTS)))
+    W, H = 1200, 112
+    for fname, title, issuer, date, cid, verify in CERTS:
+        right = f'<text x="{W-36}" y="42" text-anchor="end" font-family="{MONO}" font-size="17" font-weight="800" letter-spacing="1.5" fill="{P3}">{date}</text>'
+        if cid: right += f'<text x="{W-36}" y="68" text-anchor="end" font-family="{MONO}" font-size="14" fill="#8b7fb0">ID {cid}</text>'
+        if verify: right += f'<text x="{W-36}" y="94" text-anchor="end" font-family="{MONO}" font-size="14" font-weight="800" letter-spacing="1.5" fill="{PINK}">VERIFY CREDENTIAL  →</text>'
+        inner = (f'<circle cx="58" cy="{H/2}" r="24" fill="url(#brand)"/><path d="M47 {H/2} l8 9 l15 -17" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>'
+                 f'<text x="102" y="{H/2-6}" font-family="{SANS}" font-size="24" font-weight="800" fill="#fff">{esc(title)}</text>'
+                 f'<text x="102" y="{H/2+26}" font-family="{SANS}" font-size="19" fill="{P3}">{esc(issuer)}</text>{right}')
+        save(fname, card(W, H, inner, f"Certification: {title}. {issuer}. {date.title()}.", 20))
 
 # ───────────────────────── LEARNING ─────────────────────────
 def learning():
@@ -410,10 +411,8 @@ def footer():
 <circle cx="200" cy="120" r="200" fill="{P1}" opacity=".32" filter="url(#blur60)"/>
 <circle cx="1020" cy="110" r="190" fill="{PINK}" opacity=".22" filter="url(#blur60)"/>
 {st}
-<text x="{W/2}" y="104" text-anchor="middle" font-family="{SANS}" font-size="60" font-weight="900" fill="url(#name)">Thank you for visiting!</text>
-<text x="{W/2}" y="150" text-anchor="middle" font-family="{SANS}" font-size="25" fill="#e9defc">Come back soon. I'm always building something new with data.</text>
-<g transform="translate({W/2-212},183)"><path d="M0,7 C-14,-5 -9,-17 0,-9 C9,-17 14,-5 0,7Z" fill="{PINK}">{beat}</path></g>
-<text x="{W/2-190}" y="192" font-family="{MONO}" font-size="17" font-weight="700" letter-spacing="3" fill="{P3}">SEE YOU AGAIN · KEEP BUILDING</text>
+<text x="{W/2}" y="122" text-anchor="middle" font-family="{SANS}" font-size="60" font-weight="900" fill="url(#name)">Thank you for visiting!</text>
+<text x="{W/2}" y="174" text-anchor="middle" font-family="{SANS}" font-size="25" fill="#e9defc">Come back soon. I'm always building something new with data.</text>
 <path d="{w1}" fill="{P1}" fill-opacity=".5">{anim(f'<animate attributeName="d" dur="7s" repeatCount="indefinite" values="{w1};{w1b};{w1}"/>')}</path>
 <path d="{w2}" fill="{PINK}" fill-opacity=".32">{anim(f'<animate attributeName="d" dur="10s" repeatCount="indefinite" values="{w2};{w2b};{w2}"/>')}</path>
 </g>
