@@ -1,0 +1,19 @@
+Delete these OLD files from your ali9090-ship-it repo (they are no longer used):
+
+ticker.svg
+objective.svg
+h-objective.svg
+pipeline.svg
+h-data.svg
+aiml.svg
+h-aiml.svg
+learn.svg
+h-learning.svg
+footer.svg
+h-stats.svg
+p1.svg
+p2.svg
+p3.svg
+p4.svg
+
+Also delete .github/workflows/snake.yml if you created it earlier.

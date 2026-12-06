@@ -184,7 +184,6 @@ SKILLS = [
     ("DATA & ML", ["Pandas", "NumPy", "Matplotlib", "Seaborn", "Scikit-learn"]),
     ("CORE SKILLS", ["Data Cleaning", "EDA", "Data Visualization", "Dashboard Development", "Statistical Analysis", "Machine Learning"]),
     ("DEV TOOLS", ["Git", "GitHub", "VS Code", "Jupyter Notebook"]),
-    ("SOFT SKILLS", ["Analytical Thinking", "Problem Solving", "Communication", "Teamwork"]),
 ]
 def skills():
     W, x0, maxx, ch, gap = 1200, 270, 1160, 42, 12
@@ -238,18 +237,17 @@ def aiml():
 
 # ───────────────────────── PROJECTS (from resume) ─────────────────────────
 PROJECTS = [
-    ("p1.svg", "01", "Taxi Ride Analysis Dashboard", ["POWER BI", "POWER QUERY", "DAX"],
+    ("p-taxi.svg", "01", "Taxi Ride Analysis Dashboard", ["POWER BI", "POWER QUERY", "DAX"],
      ["Built an interactive Power BI dashboard to analyze taxi rides, revenue, trip distance, payment methods, locations, and passenger trends.",
       "Cleaned and transformed raw data using Power Query and developed calculated measures and KPIs using DAX."]),
-    ("p2.svg", "02", "Vrinda Store Annual Sales Dashboard", ["EXCEL", "PIVOT TABLES", "PIVOT CHARTS"],
-     ["Created an interactive Excel dashboard to analyze sales, orders, customer demographics, sales channels, order status, and top-performing states.",
-      "Used Pivot Tables, Pivot Charts, slicers, data cleaning, and formatting to transform retail data into actionable business insights."]),
-    ("p3.svg", "03", "SQL Music Store Analysis", ["SQL"],
+    ("p-customer.svg", "02", "Customer Behavior Analysis", ["PYTHON", "SQL", "POWER BI", "JUPYTER"],
+     ["Data analytics project showcasing customer behavior analysis using Python, SQL, and Power BI."]),
+    ("p-sql.svg", "03", "SQL Music Store Analysis", ["SQL"],
      ["Analyzed a relational music-store database using SQL to extract business insights from sales, customer, artist, genre, and purchase data.",
       "Used joins, aggregations, subqueries, filtering, and sorting to answer business questions and identify important trends."]),
-    ("p4.svg", "04", "AMS: Academic Management System", ["TYPESCRIPT"],
-     ["Built an Academic Management System to simplify academic record management and institutional administrative activities.",
-      "Designed modules for managing students, teachers, subjects, academic records, and institutional information."]),
+    ("p-vrinda.svg", "04", "Vrinda Store Annual Sales Dashboard", ["EXCEL", "PIVOT TABLES", "PIVOT CHARTS"],
+     ["Created an interactive Excel dashboard to analyze sales, orders, customer demographics, sales channels, order status, and top-performing states.",
+      "Used Pivot Tables, Pivot Charts, slicers, data cleaning, and formatting to transform retail data into actionable business insights."]),
 ]
 def projects():
     W = 1200
@@ -308,12 +306,10 @@ def experience():
     save("exp.svg", card(W, H, inner, "Experience: Data Analyst Intern at Thiranex, remote, June 2026 to July 2026. " + " ".join(bullets)))
 
 # ───────────────────────── CERTIFICATIONS (from resume) ─────────────────────────
-CERTS = [("Artificial Intelligence & Machine Learning Training", "Internshala Trainings"),
-         ("Certificate Program in Artificial Intelligence & Machine Learning", "Skill India and NSDC · Grade A"),
+CERTS = [("Certificate Program in Artificial Intelligence & Machine Learning", "Skill India and NSDC · Grade A"),
          ("Data Analytics Job Simulation", "Deloitte Australia via Forage"),
-         ("Data Analytics Internship", "Thiranex"),
-         ("Data Analytics Course", "Tutedude"),
-         ("Basics of Data Analytics", "Physics Wallah and Microsoft")]
+         ("Basics of Data Analytics", "Physics Wallah and Microsoft"),
+         ("Artificial Intelligence & Machine Learning Training", "Internshala Trainings")]
 def certs():
     W, cw, ch, gap, top = 1200, 574, 120, 16, 24
     out = ""
@@ -327,7 +323,7 @@ def certs():
         for j, l in enumerate(tl):
             out += f'<text x="{x+92}" y="{base+j*27}" font-family="{SANS}" font-size="22" font-weight="800" fill="#fff">{esc(l)}</text>'
         out += f'<text x="{x+92}" y="{base+len(tl)*27+4}" font-family="{SANS}" font-size="19" fill="{P3}">{esc(iss)}</text>'
-    H = top + 3 * (ch + gap) + 8
+    H = top + 2 * (ch + gap) + 8
     save("certs.svg", svg_wrap(W, H, f"<defs>{DEFS}</defs>{out}", "Certifications: " + "; ".join(f"{a}, {b}" for a, b in CERTS)))
 
 # ───────────────────────── LEARNING ─────────────────────────
@@ -361,13 +357,10 @@ def footer():
     save("footer.svg", svg_wrap(W, H, body, "Footer wave"))
 
 if __name__ == "__main__":
-    banner(); ticker(); glance(); terminal(); objective(); skills(); pipeline(); aiml()
-    projects(); education(); experience(); certs(); learning(); cta(); footer()
-    for f, n, t, s in [("h-about.svg", "01", "ABOUT ME", "who I am"), ("h-objective.svg", "02", "CAREER OBJECTIVE", "where I'm headed"),
-                       ("h-skills.svg", "03", "TECH STACK", "what I work with"), ("h-data.svg", "04", "DATA WORKFLOW", "how I approach analysis"),
-                       ("h-aiml.svg", "05", "AI / ML FOCUS", "what I'm building towards"), ("h-projects.svg", "06", "FEATURED PROJECTS", "selected work"),
-                       ("h-education.svg", "07", "EDUCATION", "where I study"), ("h-certs.svg", "08", "CERTIFICATIONS", "credentials"),
-                       ("h-experience.svg", "09", "EXPERIENCE", "where I've worked"), ("h-learning.svg", "10", "CURRENTLY LEARNING", "what's next"),
-                       ("h-activity.svg", "11", "GITHUB ACTIVITY", "consistency over time"), ("h-connect.svg", "12", "CONNECT", "let's talk")]:
-        header(f, n, t, s)
+    banner(); glance(); terminal(); skills(); projects(); education(); experience(); certs(); cta()
+    for f, n, t, sub in [("h-about.svg", "01", "ABOUT ME", "who I am"), ("h-skills.svg", "02", "TECH STACK", "what I work with"),
+                         ("h-projects.svg", "03", "FEATURED PROJECTS", "selected work"), ("h-experience.svg", "04", "EXPERIENCE", "where I've worked"),
+                         ("h-education.svg", "05", "EDUCATION", "where I study"), ("h-certs.svg", "06", "CERTIFICATIONS", "credentials"),
+                         ("h-activity.svg", "07", "GITHUB ACTIVITY", "consistency over time"), ("h-connect.svg", "08", "CONNECT", "let's talk")]:
+        header(f, n, t, sub)
     print("done")
