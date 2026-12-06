@@ -356,8 +356,72 @@ def footer():
 <text x="{W/2}" y="96" text-anchor="middle" font-family="{MONO}" font-size="18" fill="#e9defc">Thanks for stopping by.</text>'''
     save("footer.svg", svg_wrap(W, H, body, "Footer wave"))
 
+# ───────────────────────── CONTACT TILES (links from resume) ─────────────────────────
+CONTACTS = [
+    ("c-github.svg", "GITHUB", "ali9090-ship-it", "github"),
+    ("c-linkedin.svg", "LINKEDIN", "mohdali-cse", "linkedin"),
+    ("c-email.svg", "EMAIL", "ansariali0006@gmail.com", "email"),
+    ("c-portfolio.svg", "PORTFOLIO", "mohdaliportfolio.vercel.app", "globe"),
+]
+GH_PATH = "M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"
+
+def contacts():
+    W, H = 300, 150
+    for i, (fname, label, value, icon) in enumerate(CONTACTS):
+        cx, cy = 52, 52
+        if icon == "github":
+            g = f'<path d="{GH_PATH}" fill="#fff" transform="translate({cx-15},{cy-15}) scale(1.875)"/>'
+        elif icon == "linkedin":
+            g = f'<text x="{cx}" y="{cy+10}" text-anchor="middle" font-family="{SANS}" font-size="29" font-weight="900" fill="#fff">in</text>'
+        elif icon == "email":
+            g = (f'<rect x="{cx-15}" y="{cy-11}" width="30" height="22" rx="4" fill="none" stroke="#fff" stroke-width="2.6"/>'
+                 f'<polyline points="{cx-14},{cy-9} {cx},{cy+3} {cx+14},{cy-9}" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>')
+        else:
+            g = (f'<circle cx="{cx}" cy="{cy}" r="14" fill="none" stroke="#fff" stroke-width="2.6"/>'
+                 f'<ellipse cx="{cx}" cy="{cy}" rx="6" ry="14" fill="none" stroke="#fff" stroke-width="2.2"/>'
+                 f'<line x1="{cx-14}" y1="{cy}" x2="{cx+14}" y2="{cy}" stroke="#fff" stroke-width="2.2"/>')
+        glow = anim(f'<animate attributeName="stroke-opacity" values=".55;1;.55" begin="{i*0.7}s" dur="3.4s" repeatCount="indefinite"/>')
+        ring = anim(f'<circle cx="{cx}" cy="{cy}" r="28" fill="none" stroke="{PINK}" stroke-width="2"><animate attributeName="r" values="28;42;28" begin="{i*0.7}s" dur="3.4s" repeatCount="indefinite"/><animate attributeName="opacity" values=".7;0;.7" begin="{i*0.7}s" dur="3.4s" repeatCount="indefinite"/></circle>')
+        body = f"""<defs>{DEFS}</defs>
+<rect x="1.5" y="1.5" width="{W-3}" height="{H-3}" rx="22" fill="url(#bg)" stroke="url(#brand)" stroke-width="2.5">{glow}</rect>
+{ring}<circle cx="{cx}" cy="{cy}" r="28" fill="url(#brand)"/>{g}
+<text x="{W-26}" y="58" text-anchor="end" font-family="{MONO}" font-size="14" font-weight="700" letter-spacing="1.5" fill="{P2}">OPEN  →</text>
+<text x="26" y="110" font-family="{MONO}" font-size="15" font-weight="700" letter-spacing="2.5" fill="{P2}">{label}</text>
+<text x="26" y="136" font-family="{SANS}" font-size="17" font-weight="700" fill="#fff">{esc(value)}</text>"""
+        save(fname, svg_wrap(W, H, body, f"{label.title()}: {value}"))
+
+# ───────────────────────── THANK-YOU FOOTER ─────────────────────────
+def footer():
+    W, H = 1200, 300
+    stars = [(90, 60, 1.0, 0.0), (230, 130, .7, .8), (360, 52, .8, 1.6), (520, 168, .6, .4), (700, 46, .9, 1.2),
+             (860, 150, .7, 2.0), (1000, 64, 1.0, .6), (1110, 140, .8, 1.4), (150, 190, .6, 2.2), (1070, 196, .6, 1.0)]
+    st = ""
+    for x, y, sc, d in stars:
+        tw = anim(f'<animate attributeName="opacity" values=".15;1;.15" begin="{d}s" dur="3s" repeatCount="indefinite"/>')
+        st += f'<path d="M0,-10 L2.6,-2.6 L10,0 L2.6,2.6 L0,10 L-2.6,2.6 L-10,0 L-2.6,-2.6Z" fill="{P3}" transform="translate({x},{y}) scale({sc*1.1})" opacity="{0.8 if PREVIEW else 0.15}">{tw}</path>'
+    w1 = "M0,236 C200,206 400,266 600,236 C800,206 1000,266 1200,236 V300 H0Z"
+    w1b = "M0,236 C200,266 400,206 600,236 C800,266 1000,206 1200,236 V300 H0Z"
+    w2 = "M0,256 C250,226 450,286 700,256 C900,230 1050,282 1200,256 V300 H0Z"
+    w2b = "M0,256 C250,286 450,226 700,256 C900,282 1050,230 1200,256 V300 H0Z"
+    beat = anim(f'<animateTransform attributeName="transform" type="scale" values="1;1.25;1" dur="1.4s" repeatCount="indefinite" additive="sum"/>')
+    body = f"""<defs>{DEFS}<clipPath id="c"><rect width="{W}" height="{H}" rx="26"/></clipPath></defs>
+<g clip-path="url(#c)">
+<rect width="{W}" height="{H}" fill="url(#bg)"/>
+<circle cx="200" cy="120" r="200" fill="{P1}" opacity=".32" filter="url(#blur60)"/>
+<circle cx="1020" cy="110" r="190" fill="{PINK}" opacity=".22" filter="url(#blur60)"/>
+{st}
+<text x="{W/2}" y="104" text-anchor="middle" font-family="{SANS}" font-size="60" font-weight="900" fill="url(#name)">Thank you for visiting!</text>
+<text x="{W/2}" y="150" text-anchor="middle" font-family="{SANS}" font-size="25" fill="#e9defc">Come back soon. I'm always building something new with data.</text>
+<g transform="translate({W/2-212},183)"><path d="M0,7 C-14,-5 -9,-17 0,-9 C9,-17 14,-5 0,7Z" fill="{PINK}">{beat}</path></g>
+<text x="{W/2-190}" y="192" font-family="{MONO}" font-size="17" font-weight="700" letter-spacing="3" fill="{P3}">SEE YOU AGAIN · KEEP BUILDING</text>
+<path d="{w1}" fill="{P1}" fill-opacity=".5">{anim(f'<animate attributeName="d" dur="7s" repeatCount="indefinite" values="{w1};{w1b};{w1}"/>')}</path>
+<path d="{w2}" fill="{PINK}" fill-opacity=".32">{anim(f'<animate attributeName="d" dur="10s" repeatCount="indefinite" values="{w2};{w2b};{w2}"/>')}</path>
+</g>
+<rect x="1.5" y="1.5" width="{W-3}" height="{H-3}" rx="25" fill="none" stroke="url(#brand)" stroke-width="2.5"/>"""
+    save("footer.svg", svg_wrap(W, H, body, "Thank you for visiting! Come back soon."))
+
 if __name__ == "__main__":
-    banner(); glance(); terminal(); skills(); projects(); education(); experience(); certs(); cta()
+    banner(); glance(); terminal(); skills(); projects(); education(); experience(); certs(); cta(); contacts(); footer()
     for f, n, t, sub in [("h-about.svg", "01", "ABOUT ME", "who I am"), ("h-skills.svg", "02", "TECH STACK", "what I work with"),
                          ("h-projects.svg", "03", "FEATURED PROJECTS", "selected work"), ("h-experience.svg", "04", "EXPERIENCE", "where I've worked"),
                          ("h-education.svg", "05", "EDUCATION", "where I study"), ("h-certs.svg", "06", "CERTIFICATIONS", "credentials"),

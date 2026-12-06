@@ -69,7 +69,7 @@ def esc(s): return html.escape(s, quote=True)
 def dlabel(d): return f"{d.strftime('%b')} {d.day}"
 
 def render(days, counts):
-    W, H = 1200, 484
+    W, H = 1200, 510
     L, R, T, B = 96, 1148, 190, 382
     N = len(days)
     total = sum(counts); active = sum(1 for c in counts if c)
@@ -130,6 +130,11 @@ def render(days, counts):
     empty = "" if total else f'<text x="{(L+R)/2}" y="{(T+B)/2}" text-anchor="middle" font-family="{SANS}" font-size="22" fill="#a78bfa">No public contributions yet. Keep building!</text>'
 
     rng = f"{dlabel(days[0])}, {days[0].year} – {dlabel(days[-1])}, {days[-1].year}"
+    last_i = max((k for k in range(N) if counts[k]), default=None)
+    last_txt = f"LAST CONTRIBUTION: {dlabel(days[last_i])}" if last_i is not None else "NO CONTRIBUTIONS YET"
+    live = (f'<circle cx="46" cy="{H-26}" r="6" fill="#22c55e" filter="url(#glow)">' + a('<animate attributeName="opacity" values="1;.25;1" dur="1.6s" repeatCount="indefinite"/>') + '</circle>'
+            f'<text x="62" y="{H-21}" font-family="{MONO}" font-size="14" font-weight="700" letter-spacing="1.5" fill="#bbf7d0">LIVE</text>'
+            f'<text x="112" y="{H-21}" font-family="{MONO}" font-size="14" letter-spacing="1" fill="#8b7fb0">{esc(last_txt)}  ·  AUTO-UPDATES EVERY 30 MIN</text>')
     stats = [("ACTIVE DAYS", str(active)), ("BEST DAY", f"{dlabel(best_d)} · {best_n}" if best_n else "-"),
              ("BUSIEST MONTH", f"{calendar.month_abbr[bm[1]]} · {months[bm]}" if total else "-")]
     sv = ""
@@ -159,7 +164,7 @@ def render(days, counts):
 {grid}{seps}
 <path d="{area}" fill="url(#fill)">{a('<animate attributeName="opacity" from="0" to="1" begin="0.8s" dur="1.4s" fill="freeze"/>')}</path>
 <path d="{line}" pathLength="1" fill="none" stroke="url(#stroke)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1" stroke-dashoffset="0" filter="url(#glow)">{a('<animate attributeName="stroke-dashoffset" from="1" to="0" dur="2.4s" fill="freeze"/>')}</path>
-{ticks}{dots}{peak_svg}{pulse}{mlabels}{empty}'''
+{ticks}{dots}{peak_svg}{pulse}{mlabels}{empty}{live}'''
     title = (f"Contribution curve for the last 12 months ({rng}): {total} contributions on {active} active days. "
              f"Best day {dlabel(best_d)} with {best_n}. Busiest month {calendar.month_name[bm[1]]} with {months[bm]}.")
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="{esc(title)}"><title>{esc(title)}</title>{body}</svg>')

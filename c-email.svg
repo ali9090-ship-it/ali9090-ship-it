@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 150" width="300" height="150" role="img" aria-label="Email: ansariali0006@gmail.com"><title>Email: ansariali0006@gmail.com</title><defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b0713"/><stop offset="1" stop-color="#1b0b3a"/></linearGradient>
+<linearGradient id="brand" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#d946ef"/></linearGradient>
+<linearGradient id="name" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#c4b5fd"/><stop offset="1" stop-color="#e879f9"/></linearGradient>
+<filter id="blur60" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="60"/></filter>
+<filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect x="1.5" y="1.5" width="297" height="147" rx="22" fill="url(#bg)" stroke="url(#brand)" stroke-width="2.5"><animate attributeName="stroke-opacity" values=".55;1;.55" begin="1.4s" dur="3.4s" repeatCount="indefinite"/></rect>
+<circle cx="52" cy="52" r="28" fill="none" stroke="#d946ef" stroke-width="2"><animate attributeName="r" values="28;42;28" begin="1.4s" dur="3.4s" repeatCount="indefinite"/><animate attributeName="opacity" values=".7;0;.7" begin="1.4s" dur="3.4s" repeatCount="indefinite"/></circle><circle cx="52" cy="52" r="28" fill="url(#brand)"/><rect x="37" y="41" width="30" height="22" rx="4" fill="none" stroke="#fff" stroke-width="2.6"/><polyline points="38,43 52,55 66,43" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="274" y="58" text-anchor="end" font-family="'JetBrains Mono','Fira Code','SF Mono',Consolas,'Courier New',monospace" font-size="14" font-weight="700" letter-spacing="1.5" fill="#a78bfa">OPEN  →</text>
+<text x="26" y="110" font-family="'JetBrains Mono','Fira Code','SF Mono',Consolas,'Courier New',monospace" font-size="15" font-weight="700" letter-spacing="2.5" fill="#a78bfa">EMAIL</text>
+<text x="26" y="136" font-family="Inter,'Segoe UI',-apple-system,Helvetica,Arial,sans-serif" font-size="17" font-weight="700" fill="#fff">ansariali0006@gmail.com</text></svg>
